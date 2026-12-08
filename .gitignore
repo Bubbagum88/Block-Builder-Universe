@@ -1,0 +1,4 @@
+game/.godot/
+game/addons/godotopenxrvendors/
+build/
+*.apk
