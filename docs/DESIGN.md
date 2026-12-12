@@ -51,6 +51,13 @@ table.
 | Walk, turn, fly when dropped in | Left stick moves, right stick snap-turns, B flies | Menu choice of locomotion | Pocket Lands offers several kinds of locomotion; snap turn is the default for comfort |
 | Leave first person | Menu button, then "Back to table" | Menu | Ours |
 
+Public notes on how Pocket Lands' hands work (its Devpost entry, by its
+solo developer): pinch grabs and places blocks; the block catalog works by
+ray or by grabbing a block straight off it; the ray turns itself off when the
+pinch is near world blocks, so pointing and building don't fight. We do the
+same with our own code: the hand ray hides within a few blocks of the
+diorama's surface.
+
 Improvements over Pocket Lands, all from public reports or our own needs:
 
 - **Controllers are first-class.** Hand tracking was "hit or miss" in
