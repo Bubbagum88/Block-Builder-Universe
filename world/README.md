@@ -30,6 +30,10 @@ them in the diorama) from [../docs/DESIGN.md](../docs/DESIGN.md).
   - `Chunk.cs` — decodes a 1.18+ chunk into sections and a block grid:
     `chunk.GetBlock(localX, worldY, localZ)` returns the `BlockState`. Older
     layouts throw a clear error (not decoded yet).
+  - `WorldFolder.cs` — a world on disk: reads `level.dat` (name, DataVersion),
+    lists `region/*.mca`, reads a chunk by world coordinates (locating its
+    region file), and checks `session.lock` (`IsOpenElsewhere`) so the future
+    save path won't touch a world a server has open.
 - `BlockBuilder.World.Tests/` — 37 xUnit tests: NBT round-trips for every tag
   type (including byte-identical re-serialisation and modified UTF-8 edge
   cases), region read-back across all three chunk compression types, and the
@@ -49,8 +53,6 @@ dotnet test BlockBuilder.World.Tests/BlockBuilder.World.Tests.csproj
 
 ## Not done yet (next M1 steps)
 
-- Walk a world folder's `region/` directory; read `level.dat`; honour
-  `session.lock`.
 - Decode pre-1.18 chunks (the `Level` wrapper with capitalised
   `Sections`/`Palette`/`BlockStates` and cross-long bit packing). Unknown/older
   versions currently throw a clear error rather than mis-reading.
