@@ -1,0 +1,33 @@
+name: World data tests (.NET)
+
+# The world read/write core (world/) is pure C# with no Unity dependency, so it
+# builds and tests on a plain runner with no Unity licence. This is the repo's
+# licence-free check: it stays green even while the Unity APK build is blocked
+# on Unity account secrets.
+
+on:
+  push:
+    branches: [main]
+    paths: ['world/**', '.github/workflows/world-tests.yml']
+  pull_request:
+    paths: ['world/**', '.github/workflows/world-tests.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore world/BlockBuilder.World.Tests/BlockBuilder.World.Tests.csproj
+
+      - name: Build (Release, warnings are errors)
+        run: dotnet build world/BlockBuilder.World.Tests/BlockBuilder.World.Tests.csproj -c Release --no-restore
+
+      - name: Test
+        run: dotnet test world/BlockBuilder.World.Tests/BlockBuilder.World.Tests.csproj -c Release --no-build --verbosity normal
