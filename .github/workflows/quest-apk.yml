@@ -53,6 +53,9 @@ jobs:
         with:
           projectPath: unity
           unityVersion: ${{ env.UNITY_VERSION }}
+          # unity-builder@v4 asks for image version 3 by default; Unity 6.3's
+          # editor images only exist as version 4 (ubuntu-<ver>-android-4).
+          customImage: unityci/editor:ubuntu-${{ env.UNITY_VERSION }}-android-4
           targetPlatform: Android
           buildMethod: BlockBuilder.EditorTools.BuildQuest.CI
           buildName: block-builder-quest
