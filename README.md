@@ -19,6 +19,10 @@ The scene and XR settings are made by `unity/Assets/Editor/BuildQuest.cs`
 (menu **Block Builder > Build Quest APK**, or `BuildQuest.CI` in CI), so a
 clean checkout builds with no setup clicks.
 
+The Minecraft world read/write code lives in `world/` as plain C# with no Unity
+dependency, so it is tested without a Unity licence
+([world/README.md](world/README.md)). This is the groundwork for M1.
+
 ## Build
 
 GitHub Actions (`.github/workflows/quest-apk.yml`, GameCI) builds the APK on

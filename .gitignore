@@ -9,3 +9,7 @@ unity/*.csproj
 unity/*.sln
 build/
 *.apk
+
+# .NET (world data core)
+world/**/bin/
+world/**/obj/
