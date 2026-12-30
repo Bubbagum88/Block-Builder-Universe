@@ -23,9 +23,18 @@ them in the diorama) from [../docs/DESIGN.md](../docs/DESIGN.md).
     coordinates.
   - `RegionBuilder.cs` — assembles a region file from chunks (used by the tests
     today; the start of the M3 save path).
-- `BlockBuilder.World.Tests/` — xUnit tests: NBT round-trips for every tag type
-  (including byte-identical re-serialisation and modified UTF-8 edge cases), and
-  region read-back across all three chunk compression types.
+  - `BlockState.cs` — a palette entry: namespaced block name + string
+    properties (e.g. `minecraft:oak_log[axis=y]`).
+  - `BitPacking.cs` — unpacks (and packs) the long-array bit packing a section
+    uses for its block indices (1.16+, no index spans two longs).
+  - `Chunk.cs` — decodes a 1.18+ chunk into sections and a block grid:
+    `chunk.GetBlock(localX, worldY, localZ)` returns the `BlockState`. Older
+    layouts throw a clear error (not decoded yet).
+- `BlockBuilder.World.Tests/` — 37 xUnit tests: NBT round-trips for every tag
+  type (including byte-identical re-serialisation and modified UTF-8 edge
+  cases), region read-back across all three chunk compression types, and the
+  chunk decode (packed palettes at several bit widths, single-palette sections,
+  block properties, missing sections as air, bit-packing round-trips).
 
 Clean-room: everything follows the public formats documented on minecraft.wiki.
 No Mojang files are read, shipped, or used as fixtures — the tests synthesise
@@ -40,7 +49,9 @@ dotnet test BlockBuilder.World.Tests/BlockBuilder.World.Tests.csproj
 
 ## Not done yet (next M1 steps)
 
-- Parse a chunk's `sections[].block_states` (palette + bit-packed indices,
-  `DataVersion`-dependent packing) into a block grid.
 - Walk a world folder's `region/` directory; read `level.dat`; honour
   `session.lock`.
+- Decode pre-1.18 chunks (the `Level` wrapper with capitalised
+  `Sections`/`Palette`/`BlockStates` and cross-long bit packing). Unknown/older
+  versions currently throw a clear error rather than mis-reading.
+- Hand the block grid to Unity meshing (greedy, one mesh per 16³ section).
